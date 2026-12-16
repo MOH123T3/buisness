@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[73348,a=>{var b=a.i(7997),c=a.i(65317);a.s(["default",0,function(){return(0,b.jsx)(c.default,{})}])},28940,a=>{let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/src/components/JanelasLanding.jsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/components/JanelasLanding.jsx","default");a.s(["default",0,b])},65317,a=>{var b=a.i(28940);a.n(b)}]})(),23475,function(a){a.n(a.i(73348))}];
+
+//# sourceMappingURL=src_0o3jf-c6v1qd8._.js.map

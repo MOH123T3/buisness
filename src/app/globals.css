@@ -1,0 +1,296 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-saira-condensed), system-ui, -apple-system, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --radius: 0px;
+  --background: #ffffff;
+  --foreground: #37415d;
+  --card: #ffffff;
+  --card-foreground: #37415d;
+  --popover: #ffffff;
+  --popover-foreground: #37415d;
+  --primary: #434e6e;
+  --primary-foreground: #ffffff;
+  --secondary: #d9c6a5;
+  --secondary-foreground: #2b334a;
+  --muted: #f7f8fa;
+  --muted-foreground: #555e75;
+  --accent: #e3cca3;
+  --accent-foreground: #2b334a;
+  --border: #e5e8f0;
+  --input: #e5e8f0;
+  --ring: #434e6e;
+
+  --janelas-navy: #434e6e;
+  --janelas-navy-dark: #37415d;
+  --janelas-topbar: #5d647e;
+  --janelas-footer: #444c70;
+  --janelas-gold: #d9c6a5;
+  --janelas-gold-rich: #dec7a0;
+  --janelas-gold-soft: #e3cca3;
+  --janelas-ink: #37415d;
+  --janelas-muted: #555e75;
+  --janelas-border: #e5e8f0;
+}
+
+.dark {
+  --background: #0f1420;
+  --foreground: #f3f5fa;
+  --card: #1a2234;
+  --card-foreground: #f3f5fa;
+  --popover: #1a2234;
+  --popover-foreground: #f3f5fa;
+  --primary: #d9c6a5;
+  --primary-foreground: #1a2234;
+  --secondary: #232c42;
+  --secondary-foreground: #f3f5fa;
+  --muted: #141b2b;
+  --muted-foreground: #b4bed4;
+  --accent: #253048;
+  --accent-foreground: #f3f5fa;
+  --border: #2b354d;
+  --input: #2b354d;
+  --ring: #d9c6a5;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background-color: var(--background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body, button, input, textarea, select {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.005em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Diagonal architectural hatch pattern seen in Janelas hero */
+.hatch-pattern-light {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.28) 0px,
+    rgba(255, 255, 255, 0.28) 1.5px,
+    transparent 1.5px,
+    transparent 9px
+  );
+}
+
+.hatch-pattern-gold {
+  background-color: #d9c6a5;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.45) 0px,
+    rgba(255, 255, 255, 0.45) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroPhotoIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pinRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-fade-modal {
+  animation: fadeInModal 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-item {
+  animation: heroFadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-photo {
+  animation: heroPhotoIn 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 7s ease-in-out infinite;
+}
+
+.animate-pin-ripple {
+  animation: pinRipple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Scroll-triggered architectural reveals */
+.reveal-base {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 720ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-40px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(40px, 0, 0);
+}
+
+.reveal-zoom {
+  transform: scale(0.95);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Animated underline for primary nav links */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #434e6e;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after {
+  transform: scaleX(1);
+}
+
+html.dark .nav-underline::after {
+  background-color: #d9c6a5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-modal,
+  .animate-hero-item,
+  .animate-hero-photo,
+  .animate-float-subtle,
+  .animate-pin-ripple {
+    animation: none;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .nav-underline::after {
+    transition: none;
+  }
+}
